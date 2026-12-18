@@ -1,0 +1,10 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "delegate-claude",
+  "version": "1.0.0",
+  "description": "Injects this skill's references/routing.md at session start, so Claude Code's subagent routing facts are in context without invoking the skill.",
+  "author": {
+    "name": "gabriensymons",
+    "email": "code@gabrien.com"
+  }
+}
