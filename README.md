@@ -71,6 +71,76 @@ Codex `AGENTS.md`:
 
 Start a new session if a skill does not appear. The save helpers need only Python 3.
 
+## Example usage
+
+Claude Code uses `/skill-name`, and Codex uses `$skill-name`. Both also pick a skill
+from a plain request such as "save this plan".
+
+Delegate a change. Select Opus in Claude Code, or GPT-6.2 Astra in Codex, first:
+
+```text
+/delegate-claude Add dark mode to the settings page, with tests.
+$delegate-astra Plan this migration only. Do not implement it yet.
+```
+
+The main chat writes the plan, briefs each worker with the files it owns and what
+"done" means, then checks the combined result before it reports back.
+
+Start a new project and give it memory:
+
+```text
+/setup-repo board-games "A deck-building game about lighthouse keepers"
+/setup-project-memory
+/create-master-todo
+```
+
+Capture work as you go, and hand off at the end of a session:
+
+```text
+/save-plan auth-refresh
+/save-idea co-op-mode Players share one deck
+/save-todo release-checklist
+/handoff-project
+```
+
+Plans, ideas and checklists land in `.agents/plans/`, `.agents/ideas/` and
+`.agents/todo/` as `YYYY-MM-DD-<slug>.md`, unless the project already keeps them
+elsewhere. A handoff writes `sessions/YYYY-MM-DD-<topic>.md` in the planning home.
+
+Resize an app icon for React Native:
+
+```text
+/generate-assets android-icon-foreground ./art/icon.png
+```
+
+## For AI agents
+
+If you are an agent installing or using these skills for a user:
+
+- **Layout.** Each skill is a folder under `skills/` with a `SKILL.md`. Its YAML
+  front matter (`name`, `description`) says when to use it. `references/`,
+  `assets/` and `scripts/` are loaded only when the `SKILL.md` points to them.
+  `agents/openai.yaml` is Codex metadata.
+- **Install.** Run the symlink loop for your harness from [Install](#install). It
+  only adds links. Before you replace an existing folder or link with the same name,
+  back it up outside the skills directory and tell the user.
+- **Verify.** Each link should resolve to a folder with a `SKILL.md`. In Claude Code,
+  `claude plugin details delegate-claude@skills-dir` should list the SessionStart
+  hook.
+- **Ask first.** `setup-repo` creates a GitHub repository, so confirm the owner, name
+  and visibility with the user. The other skills write only local Markdown files.
+  None of them commit, push or send anything unless the user asks.
+- **Order.** `setup-repo` → `setup-project-memory` → `create-master-todo`. Then use
+  `save-plan`, `save-idea` and `save-todo` as you go, and `handoff-project` at the
+  end of a session.
+- **Save helpers.** Run `scripts/save_*.py` from the target project's root with
+  Python 3. Set `--source` to your harness (`claude`, `codex` or `agent`). Pass
+  `--out-dir` when the project keeps plans elsewhere. The helpers do not
+  overwrite a file without `--force`, and do not guess between two existing folders.
+- **Delegation.** `delegate-claude` and `delegate-astra` do not switch the main
+  chat's model; the user picks it. If a worker model is unavailable, report it and
+  ask before you substitute another.
+
 ## License
 
 [MIT](LICENSE)
