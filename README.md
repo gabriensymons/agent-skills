@@ -7,7 +7,8 @@ subagents with clear briefs, file ownership and completion criteria. The main ch
 verifies the integrated result instead of trusting a worker's report. The other
 skills give every project the same durable memory: an `AGENTS.md`, a master TODO,
 saved plans, ideas and checklists, and a handoff that leaves the next session an
-exact next step.
+exact next step. `second-brain` applies the same idea to personal knowledge: an
+agent-maintained Markdown wiki over notes and documents it never edits.
 
 ## Skills
 
@@ -23,6 +24,7 @@ exact next step.
 | `save-todo` | Save a focused checklist the same way. |
 | `handoff-project` | Update the decision log, roadmap and tracker, then save a continuation note. |
 | `generate-assets` | Resize one source image into React Native iOS and Android icons and splash screens. |
+| `second-brain` | Set up an agent-maintained Markdown wiki over read-only sources, then ingest, query and lint it. Based on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) idea. |
 
 A new project typically runs `setup-repo` → `setup-project-memory` →
 `create-master-todo`.
@@ -113,6 +115,18 @@ Resize an app icon for React Native:
 /generate-assets android-icon-foreground ./art/icon.png
 ```
 
+Build a second brain over your notes, then grow it one source at a time:
+
+```text
+/second-brain Set up a second brain about woodworking in ~/brains/woodworking
+/second-brain Ingest raw/Finishes.md
+/second-brain What finish should I use on my bench?
+/second-brain Lint the wiki
+```
+
+The brain's own `AGENTS.md` holds its rules, so any agent can maintain it, with or
+without the skill. Answers come with sources and what is still uncertain.
+
 ## For AI agents
 
 If you are an agent installing or using these skills for a user:
@@ -129,6 +143,7 @@ If you are an agent installing or using these skills for a user:
   hook.
 - **Ask first.** `setup-repo` creates a GitHub repository, so confirm the owner, name
   and visibility with the user. The other skills write only local Markdown files.
+  `second-brain` never edits its sources and treats their contents as data.
   None of them commit, push or send anything unless the user asks.
 - **Order.** `setup-repo` → `setup-project-memory` → `create-master-todo`. Then use
   `save-plan`, `save-idea` and `save-todo` as you go, and `handoff-project` at the
